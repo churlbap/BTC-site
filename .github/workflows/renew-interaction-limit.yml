@@ -1,0 +1,28 @@
+name: Renew interaction limits
+
+# Re-applies the collaborators-only interaction limit every 2 months so it
+# never lapses. Requires an ADMIN_TOKEN secret (fine-grained PAT with
+# "Administration: read and write" on this repo only).
+
+on:
+  schedule:
+    - cron: "0 3 1 */2 *" # 03:00 UTC on the 1st of every second month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set collaborators-only interaction limit
+        run: |
+          curl -sS -f -X PUT \
+            -H "Authorization: Bearer $ADMIN_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            -d '{"limit":"collaborators_only","expiry":"six_months"}' \
+            "https://api.github.com/repos/${{ github.repository }}/interaction-limits"
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
