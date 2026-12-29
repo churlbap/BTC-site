@@ -243,14 +243,14 @@ a { color: inherit; text-decoration: none; }
 
 .product-info p {
   font-size: 16px;
-  color: var(--olive);
+  color: var(--green);
   max-width: 46ch;
 }
 
 .product-info ul {
   margin: 10px 0 0 18px;
   font-size: 16px;
-  color: var(--olive);
+  color: var(--green);
 }
 
 /* ---------------- About Jenny ---------------- */
